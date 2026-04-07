@@ -672,6 +672,7 @@ export default function LandingPage() {
               {[
                 "Certified Foresight Strategist — Dubai Future Academy",
                 "Certified Harvard Business Impact & Strategic Thinking",
+                "Fellow — Retech Center Paris",
                 "Lean Six Sigma Black Belt (IASSC)"
               ].map((cert, index) => (
                 <motion.div 
