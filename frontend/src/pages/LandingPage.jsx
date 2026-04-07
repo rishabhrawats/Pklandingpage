@@ -191,7 +191,7 @@ function GalleryCarousel() {
           </h2>
         </motion.div>
 
-        <div className="relative h-[500px] md:h-[600px] overflow-hidden rounded-sm">
+        <div className="relative h-[600px] md:h-[700px] overflow-hidden rounded-sm bg-[#0A1628]">
           <AnimatePresence initial={false} custom={direction}>
             <motion.div
               key={currentIndex}
@@ -215,15 +215,15 @@ function GalleryCarousel() {
                   paginate(-1);
                 }
               }}
-              className="absolute inset-0"
+              className="absolute inset-0 flex items-center justify-center"
             >
               <img
                 src={galleryImages[currentIndex].url}
                 alt={galleryImages[currentIndex].caption}
-                className="w-full h-full object-cover"
+                className="max-w-full max-h-full object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1E33] via-transparent to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1E33] via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-0 left-0 right-0 p-8 text-center">
                 <motion.p 
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
