@@ -599,7 +599,7 @@ export default function LandingPage() {
 
       {/* Speaker Section */}
       <section data-testid="speaker-section" className="py-24 md:py-32 bg-[#0D1E33]">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -612,36 +612,53 @@ export default function LandingPage() {
             </h2>
           </motion.div>
 
-          {/* Speaker Info - Centered */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6 text-center"
-          >
-            <motion.div 
-              whileHover={{ scale: 1.02 }}
-              className="inline-block px-4 py-2 bg-gradient-to-r from-[#4E79A7]/20 to-transparent border border-[#4E79A7] text-[#E5A93C] text-sm tracking-wider uppercase rounded-sm"
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Speaker Image */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="flex justify-center"
             >
-              4th Generation Entrepreneur
+              <div className="relative">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/aq79tkrl_Gemini_Generated_Image_df99vcdf99vcdf99.png"
+                  alt="Parikshit Mukesh"
+                  className="w-full max-w-md rounded-sm border border-[#4E79A7]/30"
+                />
+                <div className="absolute -bottom-3 -right-3 w-full h-full border border-[#E5A93C]/30 rounded-sm -z-10" />
+              </div>
             </motion.div>
-            
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
-              Parikshit Mukesh
-            </h2>
-            
-            <p className="text-[#B8D4E8] text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
-              A foresight-driven MSME strategist who specializes in transforming founder-led 
-              businesses into institution-ready, capital-accessible enterprises with global 
-              scale potential. Mentored by <span className="text-white font-medium">Dr. Riel Miller</span> — 
-              globally renowned economist, UNESCO's Head of Futures Literacy, and the Father of Futures Literacy 
-              who pioneered the discipline that helps organizations imagine and prepare for multiple futures.
-            </p>
 
-            <div className="grid md:grid-cols-2 gap-6 pt-6">
+            {/* Speaker Info */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="space-y-6"
+            >
+              <motion.div 
+                whileHover={{ scale: 1.02 }}
+                className="inline-block px-4 py-2 bg-gradient-to-r from-[#4E79A7]/20 to-transparent border border-[#4E79A7] text-[#E5A93C] text-sm tracking-wider uppercase rounded-sm"
+              >
+                4th Generation Entrepreneur
+              </motion.div>
+              
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
+                Parikshit Mukesh
+              </h2>
+              
+              <p className="text-[#B8D4E8] text-base leading-relaxed">
+                A foresight-driven MSME strategist who specializes in transforming founder-led 
+                businesses into institution-ready, capital-accessible enterprises with global 
+                scale potential. Mentored by <span className="text-white font-medium">Dr. Riel Miller</span> — 
+                globally renowned economist, UNESCO's Head of Futures Literacy, and the Father of Futures Literacy.
+              </p>
+
               {/* Education */}
-              <div className="space-y-2 p-6 bg-[#1E3A5F]/30 border border-[#4E79A7]/20 rounded-sm text-left">
+              <div className="space-y-2 p-4 bg-[#1E3A5F]/30 border border-[#4E79A7]/20 rounded-sm">
                 <div className="flex items-center gap-2 text-[#E5A93C] font-semibold text-sm uppercase tracking-wider">
                   <GraduationCap className="w-4 h-4" />
                   Education
@@ -654,7 +671,7 @@ export default function LandingPage() {
               </div>
 
               {/* Current Roles */}
-              <div className="space-y-2 p-6 bg-[#1E3A5F]/30 border border-[#4E79A7]/20 rounded-sm text-left">
+              <div className="space-y-2 p-4 bg-[#1E3A5F]/30 border border-[#4E79A7]/20 rounded-sm">
                 <div className="flex items-center gap-2 text-[#E5A93C] font-semibold text-sm uppercase tracking-wider">
                   <Briefcase className="w-4 h-4" />
                   Current Leadership
@@ -665,10 +682,17 @@ export default function LandingPage() {
                   <p><span className="text-white">Fellow</span> — Retech Center Paris</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
+          </div>
 
-            {/* Certifications */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4">
+          {/* Certifications - Full Width */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-12"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
               {[
                 "Certified Foresight Strategist — Dubai Future Academy",
                 "Certified Harvard Business Impact & Strategic Thinking",
@@ -677,14 +701,14 @@ export default function LandingPage() {
               ].map((cert, index) => (
                 <motion.div 
                   key={index}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                   className="flex items-center gap-3 text-white/80 bg-[#0A1628]/50 p-3 rounded-sm"
                 >
                   <Award className="w-5 h-5 text-[#E5A93C] flex-shrink-0" />
-                  <span className="text-sm text-left">{cert}</span>
+                  <span className="text-sm">{cert}</span>
                 </motion.div>
               ))}
             </div>
