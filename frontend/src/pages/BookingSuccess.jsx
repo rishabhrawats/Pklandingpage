@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { CheckCircle, Calendar, MapPin, Clock, ArrowRight } from "lucide-react";
+import { CheckCircle, Calendar, MapPin, Clock, ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "../components/ui/button";
 import axios from "axios";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/3tzepn8i_Capital%20Case_20260407_063023_0000.png";
 
 export default function BookingSuccess() {
   const [searchParams] = useSearchParams();
@@ -36,7 +37,6 @@ export default function BookingSuccess() {
           return;
         }
 
-        // Continue polling
         setTimeout(() => pollPaymentStatus(attempts + 1), pollInterval);
       } catch (error) {
         console.error("Error checking payment status:", error);
@@ -56,71 +56,92 @@ export default function BookingSuccess() {
   }, [sessionId]);
 
   return (
-    <div className="min-h-screen bg-[#050505] flex items-center justify-center px-6">
+    <div className="min-h-screen bg-[#0A1628] flex items-center justify-center px-6">
+      {/* Background effects */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div 
+          animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.3, 0.2] }}
+          transition={{ duration: 4, repeat: Infinity }}
+          className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#4E79A7]/20 rounded-full blur-3xl"
+        />
+      </div>
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-lg w-full text-center"
+        className="relative z-10 max-w-lg w-full text-center"
       >
+        {/* Logo */}
+        <div className="mb-8">
+          <img src={LOGO_URL} alt="Capital Case" className="h-16 w-auto mx-auto" />
+        </div>
+
         {status === "checking" && (
           <div className="space-y-6">
-            <div className="w-16 h-16 border-4 border-[#E5A93C] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="w-16 h-16 border-4 border-[#4E79A7] border-t-transparent rounded-full animate-spin mx-auto" />
             <h1 className="text-2xl font-bold text-white">Verifying Payment...</h1>
-            <p className="text-[#A3A3A3]">Please wait while we confirm your booking.</p>
+            <p className="text-[#B8D4E8]">Please wait while we confirm your booking.</p>
           </div>
         )}
 
         {status === "success" && (
           <div className="space-y-8">
-            <div className="w-20 h-20 bg-[#E5A93C]/10 rounded-full flex items-center justify-center mx-auto">
-              <CheckCircle className="w-12 h-12 text-[#E5A93C]" />
-            </div>
+            <motion.div 
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              className="w-20 h-20 bg-gradient-to-br from-[#4E79A7]/30 to-[#1E3A5F]/30 rounded-full flex items-center justify-center mx-auto border border-[#4E79A7]/50"
+            >
+              <CheckCircle className="w-12 h-12 text-[#4E79A7]" />
+            </motion.div>
             
             <div className="space-y-4">
               <h1 className="text-3xl md:text-4xl font-extrabold text-white">
                 Booking Confirmed!
               </h1>
-              <p className="text-[#A3A3A3]">
+              <p className="text-[#B8D4E8]">
                 Thank you for registering for the exclusive roundtable session.
               </p>
             </div>
 
-            <div className="p-6 bg-[#121212] border border-[#262626] text-left space-y-4">
-              <h2 className="text-lg font-bold text-white mb-4">Event Details</h2>
+            <div className="p-6 bg-[#0D1E33] border border-[#4E79A7]/30 rounded-sm text-left space-y-4">
+              <div className="flex items-center gap-2 text-[#E5A93C] font-semibold">
+                <Sparkles className="w-5 h-5" />
+                Event Details
+              </div>
               
               <div className="flex items-center gap-3 text-white/80">
-                <Calendar className="w-5 h-5 text-[#E5A93C]" />
+                <Calendar className="w-5 h-5 text-[#4E79A7]" />
                 <span>16th April 2025</span>
               </div>
               <div className="flex items-center gap-3 text-white/80">
-                <Clock className="w-5 h-5 text-[#E5A93C]" />
+                <Clock className="w-5 h-5 text-[#4E79A7]" />
                 <span>4:00 PM onwards</span>
               </div>
               <div className="flex items-center gap-3 text-white/80">
-                <MapPin className="w-5 h-5 text-[#E5A93C]" />
+                <MapPin className="w-5 h-5 text-[#4E79A7]" />
                 <span>Fairfield by Marriott, Ahmedabad</span>
               </div>
 
               {booking && (
-                <div className="pt-4 border-t border-[#262626]">
-                  <p className="text-sm text-[#A3A3A3]">
-                    Booking ID: <span className="text-white">{booking.booking_id}</span>
+                <div className="pt-4 border-t border-[#4E79A7]/30">
+                  <p className="text-sm text-[#B8D4E8]">
+                    Booking ID: <span className="text-white font-mono">{booking.booking_id}</span>
                   </p>
-                  <p className="text-sm text-[#A3A3A3]">
+                  <p className="text-sm text-[#B8D4E8]">
                     Amount Paid: <span className="text-white">${booking.amount} {booking.currency.toUpperCase()}</span>
                   </p>
                 </div>
               )}
             </div>
 
-            <p className="text-[#A3A3A3] text-sm">
+            <p className="text-[#B8D4E8] text-sm">
               A confirmation email will be sent to your registered email address.
             </p>
 
             <Link to="/">
               <Button
                 data-testid="back-to-home-btn"
-                className="bg-[#E5A93C] hover:bg-[#FADB5F] text-[#050505] font-semibold px-8 py-4 rounded-none"
+                className="bg-gradient-to-r from-[#4E79A7] to-[#1E3A5F] hover:from-[#5A8BBF] hover:to-[#2A4A6F] text-white font-semibold px-8 py-4 rounded-sm"
               >
                 Back to Home
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -131,23 +152,21 @@ export default function BookingSuccess() {
 
         {(status === "timeout" || status === "error" || status === "no_session") && (
           <div className="space-y-6">
-            <div className="w-20 h-20 bg-yellow-500/10 rounded-full flex items-center justify-center mx-auto">
+            <div className="w-20 h-20 bg-yellow-500/10 rounded-full flex items-center justify-center mx-auto border border-yellow-500/30">
               <CheckCircle className="w-12 h-12 text-yellow-500" />
             </div>
             
             <h1 className="text-2xl font-bold text-white">
               {status === "no_session" ? "Invalid Session" : "Verification Pending"}
             </h1>
-            <p className="text-[#A3A3A3]">
+            <p className="text-[#B8D4E8]">
               {status === "no_session" 
                 ? "No booking session found. Please try booking again."
                 : "We're still confirming your payment. Please check your email for confirmation."}
             </p>
 
             <Link to="/">
-              <Button
-                className="bg-[#E5A93C] hover:bg-[#FADB5F] text-[#050505] font-semibold px-8 py-4 rounded-none"
-              >
+              <Button className="bg-gradient-to-r from-[#4E79A7] to-[#1E3A5F] text-white font-semibold px-8 py-4 rounded-sm">
                 Back to Home
               </Button>
             </Link>
@@ -157,13 +176,11 @@ export default function BookingSuccess() {
         {status === "expired" && (
           <div className="space-y-6">
             <h1 className="text-2xl font-bold text-white">Session Expired</h1>
-            <p className="text-[#A3A3A3]">
+            <p className="text-[#B8D4E8]">
               Your payment session has expired. Please try booking again.
             </p>
             <Link to="/">
-              <Button
-                className="bg-[#E5A93C] hover:bg-[#FADB5F] text-[#050505] font-semibold px-8 py-4 rounded-none"
-              >
+              <Button className="bg-gradient-to-r from-[#4E79A7] to-[#1E3A5F] text-white font-semibold px-8 py-4 rounded-sm">
                 Book Again
               </Button>
             </Link>
