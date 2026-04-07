@@ -1,0 +1,82 @@
+{
+  "project_name": "Parikshit Mukesh Executive Roundtable Landing Page",
+  "theme": "dark",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "emotional_tone": "Authoritative, Exclusive, Visionary, Premium",
+  "colors": {
+    "background": "#050505",
+    "surface": "#121212",
+    "surface_elevated": "#1A1A1A",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A3A3A3",
+    "accent": "#E5A93C",
+    "accent_hover": "#FADB5F",
+    "border": "#262626",
+    "border_highlight": "rgba(229, 169, 60, 0.3)"
+  },
+  "typography": {
+    "headings": "Cabinet Grotesk",
+    "body": "Outfit",
+    "weights": {
+      "headings": "800",
+      "body": "300, 400, 500"
+    },
+    "guidelines": "Tracking-tighter for H1/H2. Loose leading for body. Never use Inter."
+  },
+  "spacing_and_layout": {
+    "general": "Generous spacing. Sections should have py-24 or py-32. Containers max-w-7xl.",
+    "grid": "Bento Grid (Tetris Mode) for highlights. Asymmetric 12-column layouts where applicable.",
+    "borders": "1px solid border-border. Sharp corners (rounded-none or max rounded-sm) to signify executive rigidity and precision.",
+    "surfaces": "Use pure HTML/Tailwind for layout wrappers. Do not over-rely on Shadcn Card if it forces generic padding/radius."
+  },
+  "components": {
+    "hero": {
+      "layout": "Full viewport height. Background image (venue) heavily darkened (bg-black/80) with a subtle radial gradient radiating from the center.",
+      "content": "Massive H1 typography center-aligned. Overline 'EXCLUSIVE ROUNDTABLE SESSION'. Primary CTA 'Book Your Seat'."
+    },
+    "speaker_profile": {
+      "layout": "2-column CSS Grid. Left: Tall portrait image of Parikshit Mukesh. Right: Bio, '4th Gen Entrepreneur' badge, and context on Futures Literacy.",
+      "styling": "Image must have a 1px border. Text vertically centered."
+    },
+    "event_highlights": {
+      "layout": "Asymmetrical Bento Grid (3-4 items).",
+      "items": ["Sustainable Solutions", "Bandwidth for Survival", "Futures Literacy", "Global SME Research"],
+      "styling": "Dark cards, sharp corners, group hover effects revealing a subtle gold border (border_highlight)."
+    },
+    "booking_section": {
+      "layout": "Fixed width centered card or prominent sticky footer.",
+      "content": "Price: $99 / seat. Two massive prominent buttons side-by-side for payment.",
+      "buttons": "Primary CTA styling. Left: 'Pay via Stripe', Right: 'Pay via Razorpay'."
+    }
+  },
+  "motion": {
+    "buttons": "Transform scale-95 on active, subtle translate-y-[-2px] on hover.",
+    "entrance": "Fade in and slide up (y: 20) using framer-motion, staggered for bento grid children."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "venue_hero_bg",
+        "url": "https://images.unsplash.com/photo-1753751375630-73dbb5c62306?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBtb2Rlcm4lMjBjb25mZXJlbmNlJTIwcm9vbSUyMGRhcmt8ZW58MHx8fHwxNzc1NTIxNjQ3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Fairfield by Marriott modern conference room",
+        "placement": "Hero background overlay (heavily darkened) and Venue section"
+      },
+      {
+        "category": "speaker_portrait",
+        "url": "https://images.unsplash.com/photo-1770452603217-89b4f03e8271?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxleGVjdXRpdmUlMjBwb3J0cmFpdCUyMG1hbiUyMHN1aXQlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzU1MjE2NDd8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Parikshit Mukesh portrait",
+        "placement": "Speaker profile section"
+      }
+    ],
+    "icons_library": "react-icons, specifically react-icons/si for SiStripe and SiRazorpay"
+  },
+  "instructions_to_main_agent": [
+    "Read this JSON thoroughly and implement exactly as defined.",
+    "Install 'react-icons' via yarn to access payment gateway icons.",
+    "Use HTML/Tailwind for structural layouts to ensure the creative bento grids and asymmetric designs are achievable.",
+    "Typography: Import 'Cabinet Grotesk' from Fontshare and 'Outfit' from Google Fonts in the CSS.",
+    "All interactive elements MUST include a 'data-testid' attribute (e.g., data-testid='stripe-payment-button').",
+    "Do not use generic border-radius (e.g., rounded-xl). Keep it sharp (rounded-none or rounded-sm) for an executive feel.",
+    "Make sure the $99 pricing is highly visible and the two payment options are distinct."
+  ]
+}
