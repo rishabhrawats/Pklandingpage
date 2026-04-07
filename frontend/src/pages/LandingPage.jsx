@@ -626,8 +626,8 @@ export default function LandingPage() {
                   src="https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/aq79tkrl_Gemini_Generated_Image_df99vcdf99vcdf99.png"
                   alt="Parikshit Mukesh"
                   className="w-full max-w-md rounded-sm border border-[#4E79A7]/30"
+                  style={{ boxShadow: '0 0 60px rgba(229, 169, 60, 0.4), 0 0 100px rgba(229, 169, 60, 0.2)' }}
                 />
-                <div className="absolute -bottom-3 -right-3 w-full h-full border border-[#E5A93C]/30 rounded-sm -z-10" />
               </div>
             </motion.div>
 
