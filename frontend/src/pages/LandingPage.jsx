@@ -95,8 +95,8 @@ const galleryImages = [
 const initiatives = [
   "Viksit Bharat Mission 2047",
   "Make in India",
-  "₹10,000 Cr SME Growth Fund",
-  "India to Global SMEs",
+  "₹10,000 Cr MSME Growth Fund",
+  "India to Global MSMEs",
   "Startup India",
   "PM Vishwakarma Yojana",
   "MSME Champions Scheme",
@@ -104,7 +104,8 @@ const initiatives = [
   "Credit Guarantee Scheme",
   "Digital India for MSMEs",
   "₹50,000 Cr SRI Fund Corpus",
-  "Udyam Registration Portal"
+  "Udyam Registration Portal",
+  "MSME to IPO"
 ];
 
 const fadeInUp = {
@@ -347,17 +348,17 @@ export default function LandingPage() {
     },
     {
       icon: <TrendingUp className="w-8 h-8" />,
-      title: "Bandwidth for Survival",
-      description: "Create operational bandwidth to navigate uncertainties and emerge stronger from challenges."
+      title: "MSME to IPO",
+      description: "Create operational bandwidth to navigate uncertainties and transform your MSME into an IPO-ready enterprise."
     },
     {
       icon: <Globe className="w-8 h-8" />,
-      title: "Global SME Research",
-      description: "Be part of an exclusive global research program studying futures literacy across SMEs worldwide."
+      title: "MSME 5.0 Insights",
+      description: "Exclusive insights on MSME 5.0 and future trends shaping the next generation of enterprises."
     },
     {
       icon: <Lightbulb className="w-8 h-8" />,
-      title: "Futures Literacy",
+      title: "Strategic Foresight",
       description: "Master the art of anticipating and preparing for multiple future scenarios with proven frameworks."
     }
   ];
@@ -366,7 +367,7 @@ export default function LandingPage() {
     "Direct interaction with a 4th Generation Entrepreneur",
     "Actionable frameworks for business resilience",
     "Network with like-minded business leaders",
-    "Certificate of participation in Global SME Research",
+    "Exclusive insights on MSME 5.0 and future trends",
     "Post-session resources and materials",
     "Access to exclusive follow-up webinars"
   ];
@@ -377,7 +378,7 @@ export default function LandingPage() {
       description: "India's vision to become a developed nation by 2047 with MSMEs as growth engines"
     },
     {
-      name: "₹10,000 Cr SME Growth Fund",
+      name: "₹10,000 Cr MSME Growth Fund",
       description: "Equity support and liquidity for export-oriented MSMEs in Tier II/III cities"
     },
     {
@@ -393,8 +394,8 @@ export default function LandingPage() {
       description: "Collateral-free loans up to ₹5 Cr for first-time entrepreneurs"
     },
     {
-      name: "PM Vishwakarma",
-      description: "Supporting artisans and craftspeople across 18 trades for export competitiveness"
+      name: "MSME to IPO",
+      description: "Transform your MSME into an IPO-ready enterprise with strategic foresight"
     }
   ];
 
@@ -494,9 +495,14 @@ export default function LandingPage() {
             <motion.div variants={fadeInUp} className="flex items-center justify-center gap-2">
               <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#4E79A7]" />
               <p className="text-[#4E79A7] text-sm md:text-base tracking-[0.3em] uppercase font-medium">
-                Exclusive Roundtable Session
+                MSME to IPO — Exclusive Roundtable Session
               </p>
               <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#4E79A7]" />
+            </motion.div>
+
+            {/* Logo above heading */}
+            <motion.div variants={fadeInUp}>
+              <img src={LOGO_URL} alt="Capital Case" className="h-20 md:h-24 w-auto mx-auto mb-4" />
             </motion.div>
 
             {/* Main Heading */}
@@ -506,7 +512,7 @@ export default function LandingPage() {
             >
               <span className="text-white">Futures Literacy</span>
               <br />
-              <span className="bg-gradient-to-r from-[#4E79A7] via-[#E5A93C] to-[#4E79A7] bg-clip-text text-transparent">&amp; Foresight</span>
+              <span className="bg-gradient-to-r from-[#4E79A7] via-[#E5A93C] to-[#4E79A7] bg-clip-text text-transparent">&amp; Strategic Foresight</span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -515,7 +521,7 @@ export default function LandingPage() {
               className="text-[#B8D4E8] text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
             >
               A transformative session for business owners, company executives, and startups 
-              who want to scale with sustainable solutions in uncertain times.
+              who want to take their MSME to IPO with sustainable solutions in uncertain times.
             </motion.p>
 
             {/* Event Details Bar */}
@@ -625,11 +631,12 @@ export default function LandingPage() {
               Parikshit Mukesh
             </h2>
             
-            <p className="text-[#B8D4E8] text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-              A foresight-driven SME strategist who specializes in transforming founder-led 
+            <p className="text-[#B8D4E8] text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
+              A foresight-driven MSME strategist who specializes in transforming founder-led 
               businesses into institution-ready, capital-accessible enterprises with global 
-              scale potential. Mentored by <span className="text-white font-medium">Dr. Riel Miller</span>, 
-              the Father of Futures Literacy.
+              scale potential. Mentored by <span className="text-white font-medium">Dr. Riel Miller</span> — 
+              globally renowned economist, UNESCO's Head of Futures Literacy, and the Father of Futures Literacy 
+              who pioneered the discipline that helps organizations imagine and prepare for multiple futures.
             </p>
 
             <div className="grid md:grid-cols-2 gap-6 pt-6">
@@ -642,7 +649,7 @@ export default function LandingPage() {
                 <div className="text-[#B8D4E8] text-sm space-y-1">
                   <p><span className="text-white">DBA Candidate</span> — École des Ponts Business School</p>
                   <p><span className="text-white">MBA Innovation</span> — Hult International Business School</p>
-                  <p><span className="text-white">MSc Finance</span> — Hult International Business School</p>
+                  <p><span className="text-white">MSc Finance (STEM)</span> — Hult International Business School</p>
                 </div>
               </div>
 
@@ -653,9 +660,9 @@ export default function LandingPage() {
                   Current Leadership
                 </div>
                 <div className="text-[#B8D4E8] text-sm space-y-1">
-                  <p><span className="text-white">Co-Founder & CSO</span> — Capital Case LLC FZ (100+ SMEs)</p>
-                  <p><span className="text-white">Co-Founder & Director</span> — &Co.ae</p>
-                  <p><span className="text-white">CGO</span> — 1 Million Teachers (Canada)</p>
+                  <p><span className="text-white">Founder & Managing Director</span> — Capital Case</p>
+                  <p><span className="text-white">Co-Founder & CSO</span> — Capital Case LLC FZ (300+ MSMEs)</p>
+                  <p><span className="text-white">Fellow</span> — Retech Center Paris</p>
                 </div>
               </div>
             </div>
@@ -663,10 +670,10 @@ export default function LandingPage() {
             {/* Certifications */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4">
               {[
-                "Certified Innovation Foresight — Dubai Future Academy",
-                "Lean Six Sigma Black Belt (IASSC)",
-                "Executive Certifications — Harvard Business Publishing",
-                "Strategic Management — IIM Bangalore"
+                "Certified Foresight Strategist — Dubai Future Academy",
+                "Certified Harvard Business Impact & Strategic Thinking",
+                "Talk on MSME 5.0 — Exclusive insights on MSME 5.0 and Future Trends",
+                "Lean Six Sigma Black Belt (IASSC)"
               ].map((cert, index) => (
                 <motion.div 
                   key={index}
@@ -842,10 +849,10 @@ export default function LandingPage() {
               </h3>
               <ul className="space-y-3 text-[#B8D4E8]">
                 {[
-                  "Business Owners looking to future-proof their companies",
+                  "Business Owners looking to take their MSME to IPO",
                   "Company Executives seeking strategic foresight skills",
                   "Startup Founders wanting sustainable scaling strategies",
-                  "SME Leaders interested in global research participation"
+                  "MSME Leaders ready to transform their business"
                 ].map((item, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <CheckCircle className="w-5 h-5 text-[#E5A93C] flex-shrink-0 mt-0.5" />
@@ -869,7 +876,7 @@ export default function LandingPage() {
           >
             <p className="text-[#4E79A7] text-sm tracking-[0.3em] uppercase mb-4">Aligned With National Vision</p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
-              Government of India SME Initiatives
+              Government of India MSME Initiatives
             </h2>
             <p className="text-[#B8D4E8] mt-4 max-w-2xl mx-auto">
               This session aligns with India's vision to empower MSMEs as the backbone of Viksit Bharat 2047
