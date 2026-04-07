@@ -672,7 +672,6 @@ export default function LandingPage() {
               {[
                 "Certified Foresight Strategist — Dubai Future Academy",
                 "Certified Harvard Business Impact & Strategic Thinking",
-                "Talk on MSME 5.0 — Exclusive insights on MSME 5.0 and Future Trends",
                 "Lean Six Sigma Black Belt (IASSC)"
               ].map((cert, index) => (
                 <motion.div 
