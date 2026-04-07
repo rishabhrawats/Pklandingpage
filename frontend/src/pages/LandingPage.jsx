@@ -222,16 +222,6 @@ function GalleryCarousel() {
                 alt={galleryImages[currentIndex].caption}
                 className="max-w-full max-h-full object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1E33] via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-0 left-0 right-0 p-8 text-center">
-                <motion.p 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-white text-xl md:text-2xl font-semibold"
-                >
-                  {galleryImages[currentIndex].caption}
-                </motion.p>
-              </div>
             </motion.div>
           </AnimatePresence>
 
