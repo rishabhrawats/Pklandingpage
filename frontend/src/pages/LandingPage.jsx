@@ -265,16 +265,18 @@ export default function LandingPage() {
       {/* Speaker Section */}
       <section data-testid="speaker-section" className="py-24 md:py-32 bg-[#050505]">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-            {/* Speaker Image */}
+          {/* Main Speaker Grid */}
+          <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
+            {/* Speaker Images */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative"
+              className="space-y-6"
             >
-              <div className="relative aspect-[3/4] border border-[#262626] overflow-hidden">
+              {/* Main Image */}
+              <div className="relative aspect-[4/3] border border-[#262626] overflow-hidden">
                 <img 
                   src="https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/6irh8ney_c4bfaad4138b4baf91696b913363b201.jpg"
                   alt="Parikshit Mukesh"
@@ -282,8 +284,19 @@ export default function LandingPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
               </div>
-              {/* Decorative element */}
-              <div className="absolute -bottom-4 -right-4 w-24 h-24 border border-[#E5A93C]/30" />
+              
+              {/* Image with Dr. Riel Miller */}
+              <div className="relative border border-[#262626] overflow-hidden">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/uo1ns647_IMG-20260127-WA0012.jpg"
+                  alt="Parikshit Mukesh with Dr. Riel Miller"
+                  className="w-full h-auto object-cover"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#050505] to-transparent p-4">
+                  <p className="text-sm text-white font-medium">With Dr. Riel Miller</p>
+                  <p className="text-xs text-[#E5A93C]">Father of Futures Literacy</p>
+                </div>
+              </div>
             </motion.div>
 
             {/* Speaker Info */}
@@ -303,30 +316,49 @@ export default function LandingPage() {
               </h2>
               
               <p className="text-[#A3A3A3] text-base leading-relaxed">
-                With a legacy spanning four generations of entrepreneurial excellence, 
-                Parikshit Mukesh brings unparalleled insights into building businesses 
-                that not only survive but thrive across decades of economic shifts.
-              </p>
-              
-              <p className="text-[#A3A3A3] text-base leading-relaxed">
-                His expertise in <span className="text-white font-medium">Futures Literacy</span> and 
-                <span className="text-white font-medium"> Strategic Foresight</span> has helped 
-                countless SMEs develop the resilience needed to navigate uncertainty while 
-                scaling sustainably.
+                A foresight-driven SME strategist who specializes in transforming founder-led 
+                businesses into institution-ready, capital-accessible enterprises with global 
+                scale potential. Mentored by <span className="text-white font-medium">Dr. Riel Miller</span>, 
+                the Father of Futures Literacy.
               </p>
 
-              <div className="pt-4 space-y-3">
+              {/* Education */}
+              <div className="space-y-2">
+                <h3 className="text-white font-semibold text-sm uppercase tracking-wider">Education</h3>
+                <div className="text-[#A3A3A3] text-sm space-y-1">
+                  <p><span className="text-white">DBA Candidate</span> — École des Ponts Business School (Foresight & SME Scaling)</p>
+                  <p><span className="text-white">MBA Innovation</span> — Hult International Business School</p>
+                  <p><span className="text-white">MSc Finance</span> — Hult International Business School</p>
+                </div>
+              </div>
+
+              {/* Current Roles */}
+              <div className="space-y-2">
+                <h3 className="text-white font-semibold text-sm uppercase tracking-wider">Current Leadership</h3>
+                <div className="text-[#A3A3A3] text-sm space-y-1">
+                  <p><span className="text-white">Co-Founder & CSO</span> — Capital Case LLC FZ (100+ SMEs, 120 Startups)</p>
+                  <p><span className="text-white">Co-Founder & Director</span> — &Co.ae</p>
+                  <p><span className="text-white">CGO</span> — 1 Million Teachers (Canada)</p>
+                </div>
+              </div>
+
+              {/* Expertise */}
+              <div className="pt-2 space-y-3">
                 <div className="flex items-center gap-3 text-white/80">
                   <CheckCircle className="w-5 h-5 text-[#E5A93C]" />
-                  <span>20+ Years of Business Leadership</span>
+                  <span>Certified Innovation Foresight — Dubai Future Academy</span>
                 </div>
                 <div className="flex items-center gap-3 text-white/80">
                   <CheckCircle className="w-5 h-5 text-[#E5A93C]" />
-                  <span>Global SME Research Program Leader</span>
+                  <span>Lean Six Sigma Black Belt (IASSC)</span>
                 </div>
                 <div className="flex items-center gap-3 text-white/80">
                   <CheckCircle className="w-5 h-5 text-[#E5A93C]" />
-                  <span>Futures Literacy Expert & Consultant</span>
+                  <span>Executive Certifications — Harvard Business Publishing</span>
+                </div>
+                <div className="flex items-center gap-3 text-white/80">
+                  <CheckCircle className="w-5 h-5 text-[#E5A93C]" />
+                  <span>Strategic Management — IIM Bangalore</span>
                 </div>
               </div>
             </motion.div>
