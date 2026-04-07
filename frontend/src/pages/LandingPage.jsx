@@ -276,9 +276,9 @@ export default function LandingPage() {
             >
               <div className="relative aspect-[3/4] border border-[#262626] overflow-hidden">
                 <img 
-                  src="https://images.unsplash.com/photo-1770452603217-89b4f03e8271?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxleGVjdXRpdmUlMjBwb3J0cmFpdCUyMG1hbiUyMHN1aXQlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzU1MjE2NDd8MA&ixlib=rb-4.1.0&q=85"
+                  src="https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/6irh8ney_c4bfaad4138b4baf91696b913363b201.jpg"
                   alt="Parikshit Mukesh"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
               </div>
