@@ -17,7 +17,9 @@ import {
   Zap,
   Award,
   GraduationCap,
-  Briefcase
+  Briefcase,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 import { SiStripe } from "react-icons/si";
 import { toast } from "sonner";
@@ -36,6 +38,30 @@ import axios from "axios";
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/3tzepn8i_Capital%20Case_20260407_063023_0000.png";
+
+// Gallery images
+const galleryImages = [
+  {
+    url: "https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/2qjqv3xc_WhatsApp%20Image%202026-04-07%20at%2010.26.32%20AM.jpeg",
+    caption: "With Dr. Riel Miller - Father of Futures Literacy"
+  },
+  {
+    url: "https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/nuv1zb6e_WhatsApp%20Image%202026-04-07%20at%2010.26.32%20AM%20%281%29.jpeg",
+    caption: "ASCEND Karnataka - Diaspora Partners & Leaders Panel"
+  },
+  {
+    url: "https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/0zp3vdxa_WhatsApp%20Image%202026-04-07%20at%2010.26.31%20AM%20%281%29.jpeg",
+    caption: "Global Business Network Collaboration"
+  },
+  {
+    url: "https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/k34z6syx_WhatsApp%20Image%202026-04-07%20at%2010.19.20%20AM.jpeg",
+    caption: "Strategic Workshop Session - SME Transformation"
+  },
+  {
+    url: "https://customer-assets.emergentagent.com/job_sme-futures-literacy/artifacts/0qff8jmv_WhatsApp%20Image%202026-04-07%20at%209.52.22%20AM.jpeg",
+    caption: "Futures Literacy Training with Global Experts"
+  }
+];
 
 // Government Initiatives for ticker
 const initiatives = [
@@ -76,6 +102,149 @@ const glowPulse = {
     transition: { duration: 2, repeat: Infinity }
   }
 };
+
+// Gallery Carousel Component
+function GalleryCarousel() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
+
+  const slideVariants = {
+    enter: (direction) => ({
+      x: direction > 0 ? 1000 : -1000,
+      opacity: 0
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
+      opacity: 1
+    },
+    exit: (direction) => ({
+      zIndex: 0,
+      x: direction < 0 ? 1000 : -1000,
+      opacity: 0
+    })
+  };
+
+  const swipeConfidenceThreshold = 10000;
+  const swipePower = (offset, velocity) => {
+    return Math.abs(offset) * velocity;
+  };
+
+  const paginate = (newDirection) => {
+    setDirection(newDirection);
+    setCurrentIndex((prevIndex) => {
+      let nextIndex = prevIndex + newDirection;
+      if (nextIndex < 0) nextIndex = galleryImages.length - 1;
+      if (nextIndex >= galleryImages.length) nextIndex = 0;
+      return nextIndex;
+    });
+  };
+
+  // Auto-advance carousel
+  useEffect(() => {
+    const timer = setInterval(() => {
+      paginate(1);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <section data-testid="gallery-section" className="py-24 md:py-32 bg-[#0D1E33]">
+      <div className="max-w-7xl mx-auto px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-12"
+        >
+          <p className="text-[#4E79A7] text-sm tracking-[0.3em] uppercase mb-4">Global Presence</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
+            Leadership in Action
+          </h2>
+        </motion.div>
+
+        <div className="relative h-[500px] md:h-[600px] overflow-hidden rounded-sm">
+          <AnimatePresence initial={false} custom={direction}>
+            <motion.div
+              key={currentIndex}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{
+                x: { type: "spring", stiffness: 300, damping: 30 },
+                opacity: { duration: 0.2 }
+              }}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={1}
+              onDragEnd={(e, { offset, velocity }) => {
+                const swipe = swipePower(offset.x, velocity.x);
+                if (swipe < -swipeConfidenceThreshold) {
+                  paginate(1);
+                } else if (swipe > swipeConfidenceThreshold) {
+                  paginate(-1);
+                }
+              }}
+              className="absolute inset-0"
+            >
+              <img
+                src={galleryImages[currentIndex].url}
+                alt={galleryImages[currentIndex].caption}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1E33] via-transparent to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-8">
+                <motion.p 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="text-white text-xl md:text-2xl font-semibold"
+                >
+                  {galleryImages[currentIndex].caption}
+                </motion.p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Navigation Buttons */}
+          <button
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-[#1E3A5F]/80 hover:bg-[#4E79A7] rounded-full flex items-center justify-center transition-all duration-300 border border-[#4E79A7]/50"
+            onClick={() => paginate(-1)}
+            data-testid="carousel-prev-btn"
+          >
+            <ChevronLeft className="w-6 h-6 text-white" />
+          </button>
+          <button
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-[#1E3A5F]/80 hover:bg-[#4E79A7] rounded-full flex items-center justify-center transition-all duration-300 border border-[#4E79A7]/50"
+            onClick={() => paginate(1)}
+            data-testid="carousel-next-btn"
+          >
+            <ChevronRight className="w-6 h-6 text-white" />
+          </button>
+
+          {/* Dots Indicator */}
+          <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+            {galleryImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => {
+                  setDirection(index > currentIndex ? 1 : -1);
+                  setCurrentIndex(index);
+                }}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  index === currentIndex 
+                    ? 'bg-[#E5A93C] w-8' 
+                    : 'bg-white/30 hover:bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function LandingPage() {
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -585,6 +754,9 @@ export default function LandingPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Gallery Carousel Section */}
+      <GalleryCarousel />
 
       {/* Benefits Section */}
       <section data-testid="benefits-section" className="py-24 md:py-32 bg-[#0D1E33]">
